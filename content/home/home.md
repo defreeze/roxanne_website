@@ -4,10 +4,16 @@ heroTitle: Herinner wie je werkelijk bent
 heroText: >-
   Intuïtieve energetische massages en healings die je helpen loslaten,
   ontspannen en opnieuw verbinden met je innerlijke licht.
-heroImage: /uploads/roxanne-portret.jpg
-heroIntro: >-
-  Ik ben Roxanne Mireya, holistisch therapeut in Groningen. Mireya betekent
-  "stralend licht", en dat licht deel ik graag met jou.
+heroImage: /uploads/roxanne-spiraal.jpg
+heroIntro: |-
+  Mijn naam is Roxanne Mireya, mijn naam betekent stralend licht.
+  En dat is precies wat ik kom brengen, mijn lichtwerk delen.
+  Ik heb een grote passie voor de magie van het leven, voor het vergroten van mijn bewustzijn, voor de natuur, voor bezieling, vrijheid, levensenergie en anderen hierin inspireren.
+
+  Mijn pad is een spiraalvormig pad.
+  De spiraal als symbool voor het leven. Voor groei en bewustwording. Mijn pad van puurheid gaat over het bewandelen en uitdragen van bewustzijns paden.
+
+  Als het resoneert, kan ik een wegwijzer zijn op jouw pad. Licht laten schijnen op wegen die voor jou mogelijk zijn en je inspireren om jouw eigen pad verder te ontdekken.
 highlights:
   - icon: wave
     title: Loslaten
@@ -18,9 +24,6 @@ highlights:
   - icon: sparkle
     title: Herinneren
     text: Weer in contact komen met je innerlijke licht. Van wonden naar wijsheid, van overleven naar volledig leven.
-introEyebrow: Welkom
-introTitle: Hi, ik ben Roxanne Mireya
-introImage: /uploads/kaarten-amethist.jpg
 servicesEyebrow: Aanbod
 servicesTitle: Sessies
 servicesText: >-
@@ -29,26 +32,8 @@ servicesText: >-
 testimonialsTitle: Ervaringen
 testimonials: []
 reviewsNote: Beoordeeld met 5,0 uit 10 reviews op Hipsy
-galleryTitle: Sfeerimpressie
-gallery:
-  - image: /uploads/feelers-and-healers.jpg
-    caption: ''
-  - image: /uploads/heart-is-the-door.jpg
-    caption: ''
-  - image: /uploads/sacred-space.jpg
-    caption: ''
-  - image: /uploads/lotus-kaars-goud.jpg
-    caption: ''
-  - image: /uploads/kristallen.jpg
-    caption: ''
-  - image: /uploads/love-is-the-answer.jpg
-    caption: ''
 closingTitle: Klaar voor de volgende stap op je pad?
 closingText: >-
   Boek direct een sessie, ontdek Soul Body Fusion® of neem contact op over
   Holistic Business Coaching. Love & Light, Roxanne
 ---
-
-Mijn naam Mireya betekent "stralend licht", en dat licht deel ik graag met jou. Ik woon in Groningen en ben gepassioneerd door de magie van het leven, bewustzijn, de natuur en vrijheid.
-
-Dit pad is ontstaan uit mijn eigen ontwikkeling: laag voor laag afpellen en herinneren wie je werkelijk bent. Als holistisch therapeut ben ik een wegwijzer die je liefdevol begeleidt op jouw eigen pad.

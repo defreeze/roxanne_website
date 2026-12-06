@@ -1,10 +1,10 @@
 ---
 title: Energetische Massage
-icon: lotus
+icon: spiral
 summary: Een intuïtieve massage die energiewerk, handoplegging, Lomi Lomi en kundalini-activatie samenbrengt.
 price: € 80,80
 duration: ca. 2 uur
-image: /uploads/lotus-kaars-rood.jpg
+image: /uploads/heelheid.jpg
 order: 1
 featured: true
 ---

@@ -4,7 +4,7 @@ icon: sun
 summary: Ondernemen vanuit je hart. Begeleiding voor ondernemers die hun bedrijf willen laten groeien in verbinding met wie ze werkelijk zijn.
 price: ''
 duration: ''
-image: /uploads/lotus-om.jpg
+image: /uploads/business-coach.jpg
 order: 4
 featured: true
 ---

@@ -13,7 +13,7 @@ const singleton = (route: string) => ({
 });
 
 const ICONS = [
-  { value: "lotus", label: "Lotus" },
+  { value: "spiral", label: "Spiraal" },
   { value: "sun", label: "Zon" },
   { value: "moon", label: "Maan" },
   { value: "leaf", label: "Blad" },
@@ -78,6 +78,29 @@ export default defineConfig({
             description: "Optioneel. Internationaal formaat, bijv. +31612345678",
           },
           { type: "string", name: "instagram", label: "Instagram-naam", description: "Optioneel, zonder @" },
+          {
+            type: "string",
+            name: "instagramTitle",
+            label: "Kop Instagram-sectie",
+            description: "Staat onderaan de homepagina en Over mij, bijv. 'Follow me on Instagram'.",
+          },
+          {
+            type: "object",
+            name: "instagramPosts",
+            label: "Instagram-posts",
+            description: "Je nieuwste posts, nieuwste bovenaan. Ze draaien rond in een carrousel. Drie tot zes werkt het best.",
+            list: true,
+            ui: { itemProps: (item) => ({ label: item?.url ? "Post" : "Post (linkt naar je profiel)" }) },
+            fields: [
+              { type: "image", name: "image", label: "Foto", required: true },
+              {
+                type: "string",
+                name: "url",
+                label: "Link naar de post",
+                description: "Optioneel. Leeg laten linkt naar je Instagram-profiel.",
+              },
+            ],
+          },
           { type: "string", name: "location", label: "Plaats", description: "bijv. Groningen" },
           {
             type: "object",
@@ -107,8 +130,8 @@ export default defineConfig({
           {
             type: "string",
             name: "heroIntro",
-            label: "Korte intro onder de hoofdfoto",
-            description: "Een paar zinnen over wie je bent.",
+            label: "Tekst onder de hoofdfoto",
+            description: "Over wie je bent. Een witregel begint een nieuwe alinea.",
             ui: { component: "textarea" },
           },
           {
@@ -124,10 +147,6 @@ export default defineConfig({
               { type: "string", name: "text", label: "Tekst", ui: { component: "textarea" } },
             ],
           },
-          eyebrow("introEyebrow"),
-          { type: "string", name: "introTitle", label: "Kop introductie" },
-          { type: "image", name: "introImage", label: "Foto introductie" },
-          { type: "rich-text", name: "body", label: "Tekst introductie", isBody: true },
           eyebrow("servicesEyebrow"),
           { type: "string", name: "servicesTitle", label: "Kop aanbod" },
           { type: "string", name: "servicesText", label: "Tekst aanbod", ui: { component: "textarea" } },
@@ -148,18 +167,6 @@ export default defineConfig({
             name: "reviewsNote",
             label: "Regel over reviews",
             description: "bijv. 'Beoordeeld met 5,0 uit 10 reviews op Hipsy'. Linkt naar je boekingspagina.",
-          },
-          { type: "string", name: "galleryTitle", label: "Kop fotogalerij" },
-          {
-            type: "object",
-            name: "gallery",
-            label: "Fotogalerij",
-            list: true,
-            ui: { itemProps: (item) => ({ label: item?.caption || "Foto" }) },
-            fields: [
-              { type: "image", name: "image", label: "Foto", required: true },
-              { type: "string", name: "caption", label: "Bijschrift" },
-            ],
           },
           { type: "string", name: "closingTitle", label: "Kop onderaan" },
           { type: "string", name: "closingText", label: "Tekst onderaan", ui: { component: "textarea" } },

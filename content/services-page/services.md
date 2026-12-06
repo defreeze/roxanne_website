@@ -33,7 +33,7 @@ faq:
   - question: Hoe boek ik een sessie?
     answer: >-
       Boeken en betalen gaat eenvoudig via mijn Hipsy-pagina. Twijfel je welke
-      sessie bij je past? Bel of app me gerust.
+      sessie bij je past? Stuur me gerust een e-mail.
   - question: Vervangt energiewerk medische zorg?
     answer: >-
       Nee. Energiewerk is een aanvulling op, en nooit een vervanging van,

@@ -146,24 +146,24 @@ export function Photo({
   );
 }
 
-/** A small hand-drawn style divider: line · lotus · line. */
+/** A small hand-drawn style divider: line · spiral · line. */
 export function Ornament({ className = "" }: { className?: string }) {
   return (
     <div className={`flex items-center justify-center gap-4 text-sage ${className}`} aria-hidden>
       <span className="h-px w-12 bg-current opacity-40" />
-      <Icon name="lotus" className="w-6 h-6" />
+      <Icon name="spiral" className="w-6 h-6" />
       <span className="h-px w-12 bg-current opacity-40" />
     </div>
   );
 }
 
 const ICON_PATHS: Record<string, React.ReactNode> = {
-  lotus: (
+  // A spiral of light curling inward, after the spiral in Roxanne's home photo.
+  spiral: (
     <>
-      <path d="M12 4.5c2.2 2.6 2.7 6 0 9.8c-2.7-3.8-2.2-7.2 0-9.8z" />
-      <path d="M12 14.3c-.9-3.3-3.4-5.7-7.3-6.1c0 3.6 2.7 5.9 7.3 6.1z" />
-      <path d="M12 14.3c.9-3.3 3.4-5.7 7.3-6.1c0 3.6-2.7 5.9-7.3 6.1z" />
-      <path d="M4 17.2c2.4 1.4 5 2 8 2s5.6-.6 8-2" />
+      <path d="M7.65 14.85C7.62 14.80 7.54 14.65 7.51 14.54C7.47 14.43 7.45 14.31 7.44 14.19C7.43 14.07 7.44 13.94 7.46 13.81C7.49 13.69 7.52 13.56 7.58 13.43C7.63 13.31 7.71 13.18 7.79 13.07C7.88 12.96 7.99 12.84 8.11 12.75C8.23 12.66 8.36 12.57 8.51 12.50C8.66 12.43 8.82 12.38 8.98 12.35C9.15 12.31 9.33 12.30 9.51 12.31C9.69 12.32 9.88 12.34 10.06 12.40C10.25 12.45 10.43 12.53 10.61 12.63C10.78 12.73 10.96 12.86 11.11 13.01C11.26 13.16 11.41 13.33 11.53 13.52C11.65 13.71 11.76 13.93 11.83 14.16C11.91 14.38 11.96 14.63 11.98 14.88C12.00 15.13 12.00 15.40 11.96 15.67C11.91 15.93 11.84 16.21 11.73 16.47C11.62 16.73 11.48 16.99 11.30 17.23C11.12 17.47 10.90 17.71 10.66 17.91C10.42 18.11 10.14 18.30 9.84 18.45C9.53 18.59 9.20 18.71 8.85 18.79C8.51 18.86 8.13 18.90 7.76 18.89C7.38 18.88 6.99 18.83 6.60 18.73C6.22 18.62 5.83 18.47 5.46 18.27C5.09 18.06 4.73 17.81 4.40 17.50C4.08 17.20 3.76 16.85 3.51 16.45C3.25 16.06 3.02 15.62 2.85 15.15C2.68 14.68 2.55 14.17 2.50 13.65C2.45 13.12 2.45 12.56 2.52 12.01C2.60 11.46 2.74 10.88 2.95 10.34C3.17 9.79 3.46 9.23 3.82 8.73C4.18 8.22 4.62 7.72 5.12 7.29C5.61 6.85 6.19 6.45 6.81 6.13C7.43 5.82 8.12 5.55 8.84 5.37C9.56 5.20 10.33 5.10 11.11 5.11C11.90 5.11 12.72 5.20 13.52 5.40C14.32 5.60 15.15 5.90 15.92 6.31C16.70 6.72 17.47 7.23 18.16 7.85C18.85 8.46 19.52 9.19 20.07 9.99C20.63 10.80 21.26 12.23 21.50 12.68" />
+      <circle cx="20.6" cy="3.4" r="0.7" fill="currentColor" stroke="none" />
+      <circle cx="3.2" cy="20.6" r="0.55" fill="currentColor" stroke="none" />
     </>
   ),
   sun: (
@@ -190,7 +190,7 @@ const ICON_PATHS: Record<string, React.ReactNode> = {
 };
 
 export function Icon({ name, className = "w-6 h-6" }: { name?: string | null; className?: string }) {
-  const path = ICON_PATHS[name || "lotus"] ?? ICON_PATHS.lotus;
+  const path = ICON_PATHS[name || "spiral"] ?? ICON_PATHS.spiral;
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
       {path}

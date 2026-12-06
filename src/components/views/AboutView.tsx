@@ -5,6 +5,7 @@ import { TinaMarkdown } from "tinacms/dist/rich-text";
 import type { AboutQuery } from "../../../tina/__generated__/types";
 import type { TinaProps } from "@/lib/tina";
 import { BookButton, ButtonLink, Container, Eyebrow, Heading, Icon, Photo, Reveal } from "@/components/ui";
+import { InstagramFeed } from "@/components/InstagramFeed";
 
 export function AboutView(props: { page: TinaProps<AboutQuery> }) {
   const page = useTina(props.page).data.about;
@@ -34,7 +35,7 @@ export function AboutView(props: { page: TinaProps<AboutQuery> }) {
         <section className="mt-24 md:mt-32 bg-sage-dark text-cream">
           <Container className="py-20 md:py-24 text-center">
             <Reveal className="max-w-4xl mx-auto">
-              <Icon name="lotus" className="w-9 h-9 mx-auto text-clay-soft" />
+              <Icon name="spiral" className="w-9 h-9 mx-auto text-clay-soft" />
               <blockquote
                 className="mt-8 font-serif italic font-light text-3xl md:text-5xl leading-tight text-balance"
                 data-tina-field={tinaField(page, "quote")}
@@ -81,6 +82,8 @@ export function AboutView(props: { page: TinaProps<AboutQuery> }) {
           </Reveal>
         </Container>
       )}
+
+      <InstagramFeed />
     </>
   );
 }

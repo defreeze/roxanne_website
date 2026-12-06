@@ -126,7 +126,7 @@ export function ContactView(props: { page: TinaProps<ContactQuery> }) {
         </Reveal>
 
         <Reveal delay={100} className="rounded-[1.5rem] bg-sage-dark text-cream p-8 md:p-10 relative overflow-hidden">
-          <Icon name="lotus" className="absolute -right-6 -bottom-6 w-40 h-40 text-cream/[0.06]" />
+          <Icon name="spiral" className="absolute -right-6 -bottom-6 w-40 h-40 text-cream/[0.06]" />
           <p className="text-[11px] uppercase tracking-[0.24em] text-cream/60">Beschikbaarheid</p>
           {page.hours && (
             <p className="mt-4 whitespace-pre-line font-serif text-2xl leading-relaxed" data-tina-field={tinaField(page, "hours")}>

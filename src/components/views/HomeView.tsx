@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { tinaField, useTina } from "tinacms/dist/react";
-import { TinaMarkdown } from "tinacms/dist/rich-text";
 import type { HomeQuery, ServiceConnectionQuery } from "../../../tina/__generated__/types";
 import { sortServices, type TinaProps } from "@/lib/tina";
 import { useSite } from "@/components/site-context";
 import { BookButton, ButtonLink, Container, Eyebrow, Heading, Icon, Ornament, Photo, Reveal } from "@/components/ui";
+import { InstagramFeed } from "@/components/InstagramFeed";
 
 export function HomeView(props: {
   home: TinaProps<HomeQuery>;
@@ -16,7 +16,6 @@ export function HomeView(props: {
   const site = useSite();
   const services = sortServices(useTina(props.services).data.serviceConnection.edges).filter((s) => s.featured);
   const highlights = (home.highlights ?? []).filter((h) => h?.title);
-  const gallery = (home.gallery ?? []).filter((g) => g?.image);
   const testimonials = (home.testimonials ?? []).filter((t) => t?.quote);
   // Hipsy pages have a reviews section; link straight to it.
   const reviewsHref = site.bookingUrl
@@ -47,12 +46,12 @@ export function HomeView(props: {
               </ButtonLink>
             </div>
           </Reveal>
-          <Reveal delay={150} className="relative mx-auto w-full max-w-[18rem] text-center">
+          <Reveal delay={150} className="relative mx-auto w-full max-w-md text-center">
             <div
               aria-hidden
-              className="absolute -inset-20 rounded-full bg-[radial-gradient(circle,#ecd3c4_0%,transparent_65%)] opacity-80"
+              className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-16 w-[36rem] h-[36rem] max-w-[150%] rounded-full bg-[radial-gradient(circle,#ecd3c4_0%,transparent_65%)] opacity-80"
             />
-            <div className="relative">
+            <div className="relative mx-auto max-w-[20rem]">
               <div aria-hidden className="absolute -inset-2.5 rounded-[1.5rem] border border-clay-soft/50" />
               <Photo
                 src={home.heroImage}
@@ -63,13 +62,24 @@ export function HomeView(props: {
               />
             </div>
             {home.heroIntro && (
-              <p
-                className="relative mt-8 font-serif italic text-xl leading-snug text-foreground/85 text-pretty"
+              <div
+                className="relative mt-9 space-y-4 font-serif text-[1.2rem] leading-relaxed text-foreground/85 text-pretty"
                 data-tina-field={tinaField(home, "heroIntro")}
               >
-                {home.heroIntro}
-              </p>
+                {/* A blank line in the editor starts a new paragraph; single line breaks are kept. */}
+                {home.heroIntro.split(/\n\s*\n/).map((para, i) => (
+                  <p key={i} className="whitespace-pre-line">
+                    {para.trim()}
+                  </p>
+                ))}
+              </div>
             )}
+            <Link
+              href="/about"
+              className="relative mt-7 inline-flex items-center gap-2 text-[13px] uppercase tracking-[0.16em] text-sage-dark border-b border-sage-dark/40 pb-1 hover:border-sage-dark"
+            >
+              Meer over mij <span aria-hidden>→</span>
+            </Link>
           </Reveal>
         </Container>
       </section>
@@ -90,36 +100,6 @@ export function HomeView(props: {
           </Container>
         </section>
       )}
-
-      {/* Introduction */}
-      <Container className="mt-24 md:mt-36 grid gap-12 md:grid-cols-2 md:items-center">
-        <Reveal className="relative order-2 md:order-1 mx-auto w-full max-w-md">
-          <Photo
-            src={home.introImage}
-            alt=""
-            className="w-full aspect-[4/5] rounded-[1.25rem]"
-            field={tinaField(home, "introImage")}
-          />
-          <div aria-hidden className="hidden sm:block absolute -bottom-6 -right-6 w-28 h-28 rounded-full bg-clay-soft/30" />
-        </Reveal>
-        <Reveal delay={100} className="order-1 md:order-2">
-          <Eyebrow field={tinaField(home, "introEyebrow")}>{home.introEyebrow}</Eyebrow>
-          {home.introTitle && (
-            <Heading className="mt-5" field={tinaField(home, "introTitle")}>
-              {home.introTitle}
-            </Heading>
-          )}
-          <div className="rich-text mt-7 text-foreground/85" data-tina-field={tinaField(home, "body")}>
-            <TinaMarkdown content={home.body} />
-          </div>
-          <Link
-            href="/about"
-            className="mt-8 inline-flex items-center gap-2 text-[13px] uppercase tracking-[0.16em] text-sage-dark border-b border-sage-dark/40 pb-1 hover:border-sage-dark"
-          >
-            Meer over mij <span aria-hidden>→</span>
-          </Link>
-        </Reveal>
-      </Container>
 
       {/* Offerings */}
       {services.length > 0 && (
@@ -181,7 +161,7 @@ export function HomeView(props: {
         <section className="mt-24 md:mt-36 bg-sage-dark text-cream">
           <Container className="py-20 md:py-28">
             <Reveal className="text-center">
-              <Icon name="lotus" className="w-9 h-9 mx-auto text-clay-soft" />
+              <Icon name="spiral" className="w-9 h-9 mx-auto text-clay-soft" />
               {home.testimonialsTitle && (
                 <h2 className="mt-5 font-serif font-light text-4xl md:text-5xl" data-tina-field={tinaField(home, "testimonialsTitle")}>
                   {home.testimonialsTitle}
@@ -221,34 +201,6 @@ export function HomeView(props: {
         </section>
       )}
 
-      {/* Gallery */}
-      {gallery.length > 0 && (
-        <Container className="mt-24 md:mt-36">
-          {home.galleryTitle && (
-            <Reveal>
-              <Heading className="text-center" field={tinaField(home, "galleryTitle")}>
-                {home.galleryTitle}
-              </Heading>
-            </Reveal>
-          )}
-          <div className="mt-12 grid gap-4 md:gap-6 grid-cols-2 md:grid-cols-3">
-            {gallery.map((g, i) => (
-              <Reveal
-                as="figure"
-                key={i}
-                delay={i * 100}
-                data-tina-field={tinaField(g!)}
-              >
-                <Photo src={g!.image} alt={g!.caption || ""} className="w-full aspect-square rounded-[1.25rem]" />
-                {g!.caption && (
-                  <figcaption className="mt-3 text-center font-serif italic text-lg text-muted">{g!.caption}</figcaption>
-                )}
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      )}
-
       {/* Closing */}
       <Container className="mt-24 md:mt-36">
         <Reveal className="relative overflow-hidden rounded-[2rem] bg-sand px-6 py-16 md:py-24 text-center">
@@ -277,6 +229,8 @@ export function HomeView(props: {
           </div>
         </Reveal>
       </Container>
+
+      <InstagramFeed />
     </>
   );
 }

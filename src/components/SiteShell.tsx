@@ -58,7 +58,7 @@ export function SiteShell({
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-6">
             <Link href="/" className="group flex items-center gap-3 min-w-0">
               <span className="text-sage shrink-0">
-                <Icon name="lotus" className="w-8 h-8" />
+                <Icon name="spiral" className="w-8 h-8" />
               </span>
               <span className="min-w-0">
                 <span className="block font-serif text-[1.65rem] leading-none tracking-wide" data-tina-field={tinaField(s, "businessName")}>
@@ -196,7 +196,7 @@ export function SiteShell({
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-16 pb-10 grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
             <div>
               <div className="flex items-center gap-3 text-cream">
-                <Icon name="lotus" className="w-8 h-8 text-clay-soft" />
+                <Icon name="spiral" className="w-8 h-8 text-clay-soft" />
                 <span className="font-serif text-3xl">{s.businessName}</span>
               </div>
               {s.tagline && <p className="mt-3 text-[11px] uppercase tracking-[0.28em] text-cream/60">{s.tagline}</p>}

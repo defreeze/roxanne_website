@@ -4,10 +4,19 @@
   "description": "Intuïtieve energetische massages en healings in Groningen. Liefdevol, intuïtief en zacht-krachtig: van overleven naar volledig leven.",
   "bookingUrl": "https://hipsy.nl/hetpadvanpuurheid",
   "bookingLabel": "Boek een sessie",
-  "email": "",
-  "phone": "+31 6 17028928",
+  "email": "roxannemireya@gmail.com",
+  "phone": "",
   "whatsapp": "",
-  "instagram": "",
+  "instagram": "hetpadvanpuurheid",
+  "instagramTitle": "Follow me on Instagram",
+  "instagramPosts": [
+    { "image": "/uploads/feelers-and-healers.jpg", "url": "" },
+    { "image": "/uploads/heart-is-the-door.jpg", "url": "" },
+    { "image": "/uploads/sacred-space.jpg", "url": "" },
+    { "image": "/uploads/lotus-kaars-goud.jpg", "url": "" },
+    { "image": "/uploads/kristallen.jpg", "url": "" },
+    { "image": "/uploads/love-is-the-answer.jpg", "url": "" }
+  ],
   "location": "Groningen",
   "nav": {
     "home": "Home",
