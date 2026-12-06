@@ -72,18 +72,14 @@ bookGroups:
         author: "Lucinda Riley"
 ---
 
-Ik heb een grote passie voor de magie van het leven, voor het vergroten van mijn bewustzijn, voor de natuur, voor bezieling, vrijheid, levensenergie en anderen hierin inspireren.
+Ik heb een grote passie voor de magie van het leven, voor bewustzijnsexpansie, bezieling, natuur, vrijheid en anderen hierin inspireren.
 
-Mijn creatie het pad van puurheid is ontstaan uit mijn eigen reis van ont-wikkeling: laagjes afleggen en herinneren wie je werkelijk bent. Van wonden naar wijsheid. Van overleven naar voluit leven.
+Mijn eigen leven kent vele veranderingen en transformaties. Mijn ziel bewandelt vele paden, verkent veel thema’s. Een reis met thema’s als van wonden naar wijsheid, overleven naar voluit leven. Vanuit die ervaringen is het mijn werk geworden. En kan ik een wegwijzer zijn op iemands pad.
 
-Ik heb diverse transformerende opleidingen en ervaringen opgedaan, waaronder Energetische Methodes, Lomi Lomi Massage, Soul Body Fusion, EFT en Kruidengeneeskunde & natuurgeneeskunde.
+Op mijn eigen pad heb ik veel transformerende ervaringen opgedaan en verdiep ik me in uiteenlopende vormen van bewustzijn, persoonlijke ontwikkeling en energetisch werk. Een voortdurende ontdekkingsreis die onder andere vorm heeft gekregen door het leven op prana, vipassana meditatie, Transcendente Reizen.
 
-In mijn werk zie ik mezelf als een holistisch therapeut.
+En verschillende energetische methodieken en behandelvormen, zoals Lomi Lomi Massage, Awaken Your Healing Frequency, Soul Body Fusion, EFT en Kruidengeneeskunde & Natuurgeneeskunde.
 
-Mijn essentie in het begeleiden is liefdevol, intuïtief en zacht-krachtig.
+In mijn werk zie ik mezelf als holistisch therapeut. Vanuit liefde, intuïtie en een zachte kracht stem ik me af op wat zich mag laten zien. Mijn energiewerk is subtiel en verfijnd, met aandacht voor jou als geheel.
 
-Als het resoneert, kan ik een wegwijzer zijn op jouw pad. Licht laten schijnen op wegen die voor jou mogelijk zijn en je inspireren om jouw eigen pad verder te ontdekken.
-
-Ben je benieuwd wat ik voor je kan betekenen? Je bent van harte welkom voor een kennismaking, telefonisch of in mijn praktijk.
-
-🦋Love & Light🦋
+Als het resoneert, kan ik licht laten schijnen op mogelijkheden en nieuwe perspectieven, zodat jij geïnspireerd wordt om jouw eigen weg verder te ontdekken en te bewandelen.
