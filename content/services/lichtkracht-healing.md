@@ -1,7 +1,7 @@
 ---
 title: Lichtkracht Healing
 icon: sparkle
-summary: Opnieuw verbinden met je innerlijke licht en dit activeren, vooral via je energieveld en zonder fysieke aanraking.
+summary: Verbinden met jouw innerlijke lichtkracht, zonder aanraking.
 price: € 80,80
 duration: ca. 2 uur
 image: /uploads/lotus-kaars-goud.jpg
