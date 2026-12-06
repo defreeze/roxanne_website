@@ -3,7 +3,7 @@ title: Soul Body Fusion®
 icon: heart
 summary: Meer in verbinding met jouw ziel en jouw hoogste potentieel.
 price: € 80,80
-duration: ''
+duration: ca. 2 uur
 image: /uploads/soul-body-fusion.jpg
 order: 3
 featured: true
