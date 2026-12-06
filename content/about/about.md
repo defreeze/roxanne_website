@@ -4,13 +4,17 @@ title: Hi, ik ben Roxanne Mireya
 image: /uploads/roxanne-portret.jpg
 quote: Liefdevol, intuïtief en zacht-krachtig.
 secondImage: /uploads/orakelkaart.jpg
-qualificationsTitle: Opleidingen
+qualificationsTitle: Opleidingen & ervaringen
 qualifications:
   - Energetische Methodes
   - Lomi Lomi Massage
+  - Awaken Your Healing Frequency
   - Soul Body Fusion
   - EFT (Emotional Freedom Techniques)
   - Kruidengeneeskunde & natuurgeneeskunde
+  - Vipassana meditatie
+  - Transcendente Reizen
+  - Leven op prana
 booksTitle: Boeken die mij inspireren
 bookGroups:
   - title: "Bewustzijnsverruiming"
