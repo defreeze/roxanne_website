@@ -3,7 +3,7 @@ eyebrow: Aanbod
 title: Energiewerk & healing
 intro: >-
   Ik werk intuïtief en afgestemd op wat jij op dat moment nodig hebt. Kies de
-  sessie die je aanspreekt, of neem contact op voor een kennismaking.
+  sessie die je aanspreekt, of neem contact op als je vragen hebt.
 scheduleTitle: Agenda
 scheduleText: >-
   Ik werk op afspraak. Bekijk de actuele data en tijden en boek direct via mijn
