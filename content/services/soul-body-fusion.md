@@ -2,7 +2,7 @@
 title: Soul Body Fusion®
 icon: heart
 summary: Meer in verbinding met jouw ziel en jouw hoogste potentieel.
-price: ''
+price: € 80,80
 duration: ''
 image: /uploads/soul-body-fusion.jpg
 order: 3
