@@ -27,9 +27,11 @@ export function HomeView(props: {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden">
-        <Container className="relative pt-10 md:pt-16 pb-20 md:pb-28 grid gap-12 md:grid-cols-[1.15fr_1fr] md:items-center">
-          <Reveal>
+      {/* overflow-clip (not hidden) so the sticky headline still works. */}
+      <section className="relative overflow-clip">
+        <Container className="relative pt-10 md:pt-16 pb-20 md:pb-28 grid gap-12 md:grid-cols-[1.15fr_1fr] md:items-start">
+          {/* The intro on the right is long: keep the headline at the top, next to the photo, and let it follow while scrolling. */}
+          <Reveal className="md:sticky md:top-32 md:pt-16">
             <Eyebrow field={tinaField(home, "heroEyebrow")}>{home.heroEyebrow}</Eyebrow>
             <Heading as="h1" className="mt-6" field={tinaField(home, "heroTitle")}>
               {home.heroTitle}
