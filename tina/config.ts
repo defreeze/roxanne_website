@@ -281,6 +281,29 @@ export default defineConfig({
           { type: "image", name: "secondImage", label: "Tweede foto" },
           { type: "string", name: "qualificationsTitle", label: "Kop opleidingen" },
           { type: "string", name: "qualifications", label: "Opleidingen & achtergrond", list: true },
+          { type: "string", name: "booksTitle", label: "Kop boekenlijst", description: "bijv. 'Boeken die mij inspireren'" },
+          {
+            type: "object",
+            name: "bookGroups",
+            label: "Boekenlijst",
+            description: "Groepen boeken, elk met een eigen kopje.",
+            list: true,
+            ui: { itemProps: (item) => ({ label: item?.title || "Groep" }) },
+            fields: [
+              { type: "string", name: "title", label: "Kopje", required: true },
+              {
+                type: "object",
+                name: "books",
+                label: "Boeken",
+                list: true,
+                ui: { itemProps: (item) => ({ label: item?.title || "Boek" }) },
+                fields: [
+                  { type: "string", name: "title", label: "Titel", required: true },
+                  { type: "string", name: "author", label: "Schrijver", description: "Leeg laten mag" },
+                ],
+              },
+            ],
+          },
         ],
       },
       {

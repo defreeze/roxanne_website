@@ -10,6 +10,7 @@ import { InstagramFeed } from "@/components/InstagramFeed";
 export function AboutView(props: { page: TinaProps<AboutQuery> }) {
   const page = useTina(props.page).data.about;
   const qualifications = (page.qualifications ?? []).filter(Boolean) as string[];
+  const bookGroups = (page.bookGroups ?? []).filter((g) => g?.title).map((g) => g!);
 
   return (
     <>
@@ -80,6 +81,42 @@ export function AboutView(props: { page: TinaProps<AboutQuery> }) {
               field={tinaField(page, "secondImage")}
             />
           </Reveal>
+        </Container>
+      )}
+
+      {/* Reading list */}
+      {bookGroups.length > 0 && (
+        <Container className="mt-24 md:mt-32">
+          <Reveal className="text-center">
+            <Eyebrow>Inspiratie</Eyebrow>
+            {page.booksTitle && (
+              <Heading className="mt-5" field={tinaField(page, "booksTitle")}>
+                {page.booksTitle}
+              </Heading>
+            )}
+          </Reveal>
+          <div className="mt-12 grid gap-12 md:gap-16 md:grid-cols-2 max-w-5xl mx-auto">
+            {bookGroups.map((g, i) => (
+              <Reveal key={i} delay={i * 100} className="self-start">
+                <h3 className="font-serif text-2xl text-sage-dark" data-tina-field={tinaField(g, "title")}>
+                  {g.title}
+                </h3>
+                <ul className="mt-5 divide-y divide-line border-y border-line">
+                  {(g.books ?? []).filter((b) => b?.title).map((b, j) => (
+                    <li key={j} className="flex gap-4 py-3.5" data-tina-field={tinaField(b!)}>
+                      <svg viewBox="0 0 24 24" className="mt-1 w-4 h-4 shrink-0 text-sage" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z" />
+                      </svg>
+                      <span>
+                        <span className="block">{b!.title}</span>
+                        {b!.author && <span className="block text-sm text-muted">{b!.author}</span>}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ))}
+          </div>
         </Container>
       )}
 
