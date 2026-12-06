@@ -22,6 +22,14 @@ function RichLink(props?: { url?: string; children?: React.ReactNode }) {
 export function ServiceView(props: { service: TinaProps<ServiceQuery>; services: TinaProps<ServiceConnectionQuery> }) {
   const s = useTina(props.service).data.service;
   const others = sortServices(useTina(props.services).data.serviceConnection.edges).filter((o) => o._sys.filename !== s._sys.filename);
+  // The session's own button replaces "Boek een sessie", e.g. for coaching, which isn't booked on Hipsy.
+  const ctaUrl = s.ctaUrl?.trim();
+  const cta =
+    ctaUrl && s.ctaLabel ? (
+      <ButtonLink href={ctaUrl} data-tina-field={tinaField(s, "ctaLabel")}>
+        {s.ctaLabel} <span aria-hidden>→</span>
+      </ButtonLink>
+    ) : null;
 
   return (
     <>
@@ -69,11 +77,13 @@ export function ServiceView(props: { service: TinaProps<ServiceQuery>; services:
                 )}
               </div>
             )}
+            {/* A session's own button (e.g. a webinar) sits right next to the start of the text as well as at the end. */}
+            {cta && <div className="mt-7">{cta}</div>}
             <div className="rich-text mt-8 text-foreground/85" data-tina-field={tinaField(s, "body")}>
               <TinaMarkdown content={s.body} components={{ a: RichLink }} />
             </div>
             <div className="mt-10 flex flex-wrap gap-3">
-              <BookButton />
+              {cta ?? <BookButton />}
               <ButtonLink href="/contact" variant="secondary">
                 Stel een vraag
               </ButtonLink>

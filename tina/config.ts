@@ -248,6 +248,13 @@ export default defineConfig({
           { type: "image", name: "image", label: "Foto" },
           { type: "number", name: "order", label: "Volgorde", description: "Lagere nummers staan eerder." },
           { type: "boolean", name: "featured", label: "Tonen op homepagina" },
+          {
+            type: "string",
+            name: "ctaLabel",
+            label: "Eigen knop: tekst",
+            description: "Optioneel, bijv. 'Zie gratis webinar'. Vervangt op deze pagina de knop 'Boek een sessie'.",
+          },
+          { type: "string", name: "ctaUrl", label: "Eigen knop: link", description: "De link voor de eigen knop." },
           { type: "rich-text", name: "body", label: "Volledige omschrijving", isBody: true },
         ],
       },
