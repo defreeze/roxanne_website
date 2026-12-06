@@ -200,13 +200,6 @@ export function HomeView(props: {
                       data-tina-field={tinaField(home, "reviewsImage")}
                     />
                   ) : null}
-                  <span className="flex gap-2 text-clay-soft" aria-label="5 van de 5">
-                    {[0, 1, 2, 3, 4].map((i) => (
-                      <svg key={i} viewBox="0 0 24 24" className="w-6 h-6 md:w-7 md:h-7" fill="currentColor" aria-hidden="true">
-                        <path d="M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z" />
-                      </svg>
-                    ))}
-                  </span>
                   <span className="font-serif italic text-2xl md:text-3xl text-cream/95" data-tina-field={tinaField(home, "reviewsNote")}>
                     {home.reviewsNote}
                   </span>
