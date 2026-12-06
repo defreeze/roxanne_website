@@ -190,10 +190,21 @@ export function HomeView(props: {
                   target={site.bookingUrl ? "_blank" : undefined}
                   rel={site.bookingUrl ? "noopener noreferrer" : undefined}
                   className="inline-flex flex-col items-center gap-3 group"
-                  data-tina-field={tinaField(home, "reviewsNote")}
                 >
-                  <span className="text-clay-soft text-2xl tracking-[0.3em]" aria-hidden>★★★★★</span>
-                  <span className="font-serif italic text-2xl md:text-3xl text-cream/95">{home.reviewsNote}</span>
+                  {home.reviewsImage ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={home.reviewsImage}
+                      alt=""
+                      className="w-36 md:w-44 h-auto mb-3 drop-shadow-[0_10px_24px_rgba(0,0,0,0.25)] transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-105"
+                      data-tina-field={tinaField(home, "reviewsImage")}
+                    />
+                  ) : (
+                    <span className="text-clay-soft text-2xl tracking-[0.3em]" aria-hidden>★★★★★</span>
+                  )}
+                  <span className="font-serif italic text-2xl md:text-3xl text-cream/95" data-tina-field={tinaField(home, "reviewsNote")}>
+                    {home.reviewsNote}
+                  </span>
                   <span className="text-[12px] uppercase tracking-[0.2em] text-cream/60 group-hover:text-cream transition-colors">
                     Lees de ervaringen →
                   </span>

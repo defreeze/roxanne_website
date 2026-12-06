@@ -31,7 +31,8 @@ servicesText: >-
   bereiken of te forceren. Je mag gewoon zijn.
 testimonialsTitle: Ervaringen
 testimonials: []
-reviewsNote: Beoordeeld met 5,0 uit 10 reviews op Hipsy
+reviewsNote: Beoordeeld met 5,0 sterren uit 11 reviews op Hipsy
+reviewsImage: /uploads/hipsy-reviews.png
 closingTitle: Klaar voor de volgende stap op je pad?
 closingText: >-
   Boek direct een sessie, ontdek Soul Body Fusion® of neem contact op over
