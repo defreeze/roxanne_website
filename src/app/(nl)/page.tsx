@@ -1,6 +1,6 @@
 import { homeMetadata, homePage } from "@/lib/pages";
 
-export const metadata = homeMetadata("nl");
+export const generateMetadata = () => homeMetadata("nl");
 
 export default function HomePage() {
   return homePage("nl");

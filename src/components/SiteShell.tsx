@@ -100,7 +100,7 @@ export function SiteShell({
             scrolled || open ? "bg-background/95 backdrop-blur shadow-[0_1px_0_var(--color-line)]" : "bg-background"
           }`}
         >
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-6">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-[80px] flex items-center justify-between gap-6">
             <Link href={href("/")} className="group flex items-center gap-3 min-w-0">
               <span className="text-sage shrink-0">
                 <Icon name="spiral" className="w-8 h-8" />
@@ -168,16 +168,19 @@ export function SiteShell({
                   </div>
                 );
               })}
-              <LangSwitch lang={lang} pathname={pathname} />
-              <Link
-                href={book}
-                target={bookExternal ? "_blank" : undefined}
-                rel={bookExternal ? "noopener noreferrer" : undefined}
-                className="rounded-full bg-forest px-5 py-2.5 text-[12px] uppercase tracking-[0.16em] text-cream hover:bg-sage-dark transition-colors"
-                data-tina-field={tinaField(s, "bookingLabel")}
-              >
-                {s.bookingLabel || t.bookSession}
-              </Link>
+              {/* The booking button, with the language switch right under it. */}
+              <div className="relative">
+                <Link
+                  href={book}
+                  target={bookExternal ? "_blank" : undefined}
+                  rel={bookExternal ? "noopener noreferrer" : undefined}
+                  className="rounded-full bg-forest px-5 py-2.5 text-[12px] uppercase tracking-[0.16em] text-cream hover:bg-sage-dark transition-colors"
+                  data-tina-field={tinaField(s, "bookingLabel")}
+                >
+                  {s.bookingLabel || t.bookSession}
+                </Link>
+                <LangSwitch lang={lang} pathname={pathname} className="absolute right-3 top-full mt-2.5 text-[11px] leading-none" />
+              </div>
             </nav>
 
             <button
