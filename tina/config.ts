@@ -85,9 +85,16 @@ export default defineConfig({
             description: "Staat onderaan de homepagina en Over mij, bijv. 'Follow me on Instagram'.",
           },
           {
+            type: "string",
+            name: "instagramFeedUrl",
+            label: "Instagram-feed (automatisch)",
+            description:
+              "Link van je Behold-feed (behold.so), bijv. https://feeds.behold.so/... Dan toont de website automatisch je nieuwste posts. Leeg laten toont de posts hieronder.",
+          },
+          {
             type: "object",
             name: "instagramPosts",
-            label: "Instagram-posts",
+            label: "Instagram-posts (handmatig)",
             description: "Je nieuwste posts, nieuwste bovenaan. Ze draaien rond in een carrousel. Drie tot zes werkt het best.",
             list: true,
             ui: { itemProps: (item) => ({ label: item?.url ? "Post" : "Post (linkt naar je profiel)" }) },

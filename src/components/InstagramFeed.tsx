@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { tinaField } from "tinacms/dist/react";
 import { useSite } from "./site-context";
-import { Container, Eyebrow, Heading, Photo, Reveal } from "./ui";
+import { Container, Heading, Photo, Reveal } from "./ui";
 
 function InstagramIcon({ className = "w-5 h-5" }: { className?: string }) {
   return (
@@ -15,15 +15,55 @@ function InstagramIcon({ className = "w-5 h-5" }: { className?: string }) {
   );
 }
 
+type Post = { image: string; url: string };
+
+/** Posts from a Behold feed (behold.so). Handles both its current and its older JSON shape. */
+type BeholdPost = {
+  permalink?: string;
+  mediaType?: string;
+  mediaUrl?: string;
+  thumbnailUrl?: string;
+  sizes?: { medium?: { mediaUrl?: string } };
+};
+function fromBehold(json: unknown): Post[] {
+  const list = (Array.isArray(json) ? json : (json as { posts?: unknown })?.posts) as BeholdPost[] | undefined;
+  if (!Array.isArray(list)) return [];
+  return list
+    .map((p) => ({
+      image: p.sizes?.medium?.mediaUrl || (p.mediaType === "VIDEO" ? p.thumbnailUrl : p.mediaUrl) || p.thumbnailUrl || "",
+      url: p.permalink || "",
+    }))
+    .filter((p) => p.image);
+}
+
 /**
- * "Follow me on Instagram": the posts from Site settings in a slowly rotating carousel.
- * Shown at the bottom of the home and about pages.
+ * "Follow me on Instagram": a slowly rotating carousel of posts, at the bottom of the home and about pages.
+ * With a feed link in Site settings it shows the account's latest posts, fetched in the visitor's browser,
+ * so it stays current without a rebuild. Without one, or if the feed fails, it shows the posts listed in Site settings.
  */
 export function InstagramFeed() {
   const s = useSite();
   const handle = s.instagram?.replace(/^@/, "").trim();
-  const posts = (s.instagramPosts ?? []).filter((p) => p?.image);
   const profile = handle ? `https://www.instagram.com/${handle}/` : "";
+  const manual: Post[] = (s.instagramPosts ?? [])
+    .filter((p) => p?.image)
+    .map((p) => ({ image: p!.image!, url: p!.url?.trim() || "" }));
+  const feedUrl = s.instagramFeedUrl?.trim();
+  const [live, setLive] = useState<Post[] | null>(null);
+
+  useEffect(() => {
+    if (!feedUrl) return setLive(null);
+    let cancelled = false;
+    fetch(feedUrl)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((json) => !cancelled && setLive(fromBehold(json).slice(0, 8)))
+      .catch(() => !cancelled && setLive(null));
+    return () => {
+      cancelled = true;
+    };
+  }, [feedUrl]);
+
+  const posts = live && live.length > 0 ? live : manual;
 
   const track = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
@@ -54,8 +94,7 @@ export function InstagramFeed() {
     <section className="mt-24 md:mt-36" aria-label="Instagram">
       <Container>
         <Reveal className="flex flex-col items-center text-center">
-          <Eyebrow>Sfeerimpressie</Eyebrow>
-          <Heading className="mt-5" field={tinaField(s, "instagramTitle")}>
+          <Heading field={tinaField(s, "instagramTitle")}>
             {s.instagramTitle || "Follow me on Instagram"}
           </Heading>
           <a
@@ -87,13 +126,13 @@ export function InstagramFeed() {
               <a
                 key={i}
                 data-post
-                href={p!.url?.trim() || profile}
+                href={p.url || profile}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Instagram-post ${i + 1} van @${handle}`}
                 className="group relative shrink-0 snap-start basis-[78%] sm:basis-[calc((100%-1rem)/2)] md:basis-[calc((100%-3rem)/3)] lg:basis-[calc((100%-4.5rem)/4)] overflow-hidden rounded-[1.25rem]"
               >
-                <Photo src={p!.image} alt="" className="w-full aspect-square transition-transform duration-700 group-hover:scale-[1.04]" />
+                <Photo src={p.image} alt="" className="w-full aspect-square transition-transform duration-700 group-hover:scale-[1.04]" />
                 <span className="absolute inset-0 flex items-center justify-center bg-forest/0 text-cream opacity-0 transition-all duration-300 group-hover:bg-forest/35 group-hover:opacity-100 group-focus-visible:bg-forest/35 group-focus-visible:opacity-100">
                   <InstagramIcon className="w-8 h-8" />
                 </span>
