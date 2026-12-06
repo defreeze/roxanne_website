@@ -45,8 +45,8 @@ gallery:
     caption: ''
 closingTitle: Klaar voor de volgende stap op je pad?
 closingText: >-
-  Boek direct een sessie, of plan eerst een vrijblijvend kennismakingsgesprek,
-  telefonisch of in mijn praktijk. Love & Light, Roxanne
+  Boek direct een sessie, ontdek Soul Body Fusion® of neem contact op over
+  Holistic Business Coaching. Love & Light, Roxanne
 ---
 
 Mijn naam Mireya betekent "stralend licht", en dat licht deel ik graag met jou. Ik woon in Groningen en ben gepassioneerd door de magie van het leven, bewustzijn, de natuur en vrijheid.

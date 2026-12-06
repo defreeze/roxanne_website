@@ -4,7 +4,7 @@ icon: heart
 summary: Meer in verbinding met jouw ziel en jouw hoogste potentieel.
 price: ''
 duration: ''
-image: /uploads/heelheid.jpg
+image: /uploads/soul-body-fusion.jpg
 order: 3
 featured: true
 ---
