@@ -137,9 +137,10 @@ export function HomeView(props: {
                           {s.summary}
                         </p>
                       )}
-                      {(s.price || s.duration) && (
-                        <p className="mt-4 text-[12px] uppercase tracking-[0.16em] text-clay">
-                          {[s.duration, s.price].filter(Boolean).join("  ·  ")}
+                      {/* Prices are on the session pages, not on the home page. */}
+                      {s.duration && (
+                        <p className="mt-4 text-[12px] uppercase tracking-[0.16em] text-clay" data-tina-field={tinaField(s, "duration")}>
+                          {s.duration}
                         </p>
                       )}
                     </div>
