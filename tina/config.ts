@@ -6,10 +6,15 @@ const branch =
   process.env.HEAD ||
   "main";
 
-// Each page is a single file the customer can edit but not delete or duplicate.
+// English files live in an "en" folder next to the Dutch ones, and show on the /en pages.
+const isEnglish = (doc: { _sys: { relativePath: string } }) => doc._sys.relativePath.startsWith("en/");
+const routeFor = (doc: { _sys: { relativePath: string } }, route: string) =>
+  isEnglish(doc) ? (route === "/" ? "/en" : `/en${route}`) : route;
+
+// Each page is a single file per language, which the customer can edit but not delete or duplicate.
 const singleton = (route: string) => ({
   allowedActions: { create: false, delete: false },
-  router: () => route,
+  router: ({ document }: { document: { _sys: { relativePath: string } } }) => routeFor(document, route),
 });
 
 const ICONS = [
@@ -50,7 +55,7 @@ export default defineConfig({
         label: "Algemene instellingen",
         path: "content/settings",
         format: "json",
-        match: { include: "settings" },
+        match: { include: "{settings,en/settings}" },
         ui: singleton("/"),
         fields: [
           { type: "string", name: "businessName", label: "Naam praktijk", required: true },
@@ -127,7 +132,7 @@ export default defineConfig({
         label: "Homepagina",
         path: "content/home",
         format: "md",
-        match: { include: "home" },
+        match: { include: "{home,en/home}" },
         ui: singleton("/"),
         fields: [
           eyebrow("heroEyebrow"),
@@ -190,7 +195,7 @@ export default defineConfig({
         label: "Pagina Aanbod",
         path: "content/services-page",
         format: "md",
-        match: { include: "services" },
+        match: { include: "{services,en/services}" },
         ui: singleton("/services"),
         fields: [
           eyebrow(),
@@ -232,7 +237,7 @@ export default defineConfig({
         label: "Sessies",
         path: "content/services",
         format: "md",
-        ui: { router: ({ document }) => `/services/${document._sys.filename}` },
+        ui: { router: ({ document }) => routeFor(document, `/services/${document._sys.filename}`) },
         fields: [
           { type: "string", name: "title", label: "Naam", isTitle: true, required: true },
           { type: "string", name: "icon", label: "Icoon", options: ICONS },
@@ -270,7 +275,7 @@ export default defineConfig({
         label: "Pagina Over mij",
         path: "content/about",
         format: "md",
-        match: { include: "about" },
+        match: { include: "{about,en/about}" },
         ui: singleton("/about"),
         fields: [
           eyebrow(),
@@ -311,7 +316,7 @@ export default defineConfig({
         label: "Pagina Contact",
         path: "content/contact",
         format: "md",
-        match: { include: "contact" },
+        match: { include: "{contact,en/contact}" },
         ui: singleton("/contact"),
         fields: [
           eyebrow(),

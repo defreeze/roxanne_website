@@ -6,9 +6,11 @@ import type { AboutQuery } from "../../../tina/__generated__/types";
 import type { TinaProps } from "@/lib/tina";
 import { BookButton, ButtonLink, Container, Eyebrow, Heading, Icon, Photo, Reveal } from "@/components/ui";
 import { InstagramFeed } from "@/components/InstagramFeed";
+import { useLang } from "@/components/site-context";
 
 export function AboutView(props: { page: TinaProps<AboutQuery> }) {
   const page = useTina(props.page).data.about;
+  const { t, href } = useLang();
   const qualifications = (page.qualifications ?? []).filter(Boolean) as string[];
   const bookGroups = (page.bookGroups ?? []).filter((g) => g?.title).map((g) => g!);
 
@@ -52,7 +54,7 @@ export function AboutView(props: { page: TinaProps<AboutQuery> }) {
       {qualifications.length > 0 && (
         <Container className="mt-24 md:mt-32 grid gap-12 md:gap-20 md:grid-cols-[1.2fr_1fr] md:items-center">
           <Reveal>
-            <Eyebrow>Achtergrond</Eyebrow>
+            <Eyebrow>{t.background}</Eyebrow>
             {page.qualificationsTitle && (
               <Heading className="mt-5" field={tinaField(page, "qualificationsTitle")}>
                 {page.qualificationsTitle}
@@ -68,8 +70,8 @@ export function AboutView(props: { page: TinaProps<AboutQuery> }) {
             </ul>
             <div className="mt-10 flex flex-wrap gap-3">
               <BookButton />
-              <ButtonLink href="/services" variant="secondary">
-                Bekijk het aanbod
+              <ButtonLink href={href("/services")} variant="secondary">
+                {t.viewOfferings}
               </ButtonLink>
             </div>
           </Reveal>
@@ -88,7 +90,7 @@ export function AboutView(props: { page: TinaProps<AboutQuery> }) {
       {bookGroups.length > 0 && (
         <Container className="mt-24 md:mt-32">
           <Reveal className="text-center">
-            <Eyebrow>Inspiratie</Eyebrow>
+            <Eyebrow>{t.inspiration}</Eyebrow>
             {page.booksTitle && (
               <Heading className="mt-5" field={tinaField(page, "booksTitle")}>
                 {page.booksTitle}

@@ -7,7 +7,7 @@ import type { ServiceConnectionQuery, ServicesPageQuery } from "../../../tina/__
 import { sortServices, type TinaProps } from "@/lib/tina";
 import { BookButton, ButtonLink, Container, Eyebrow, Heading, Icon, Ornament, Photo, Reveal } from "@/components/ui";
 import { PageIntro } from "./PageIntro";
-import { useSite } from "@/components/site-context";
+import { useLang, useSite } from "@/components/site-context";
 
 export function ServicesView(props: {
   page: TinaProps<ServicesPageQuery>;
@@ -15,7 +15,8 @@ export function ServicesView(props: {
 }) {
   const page = useTina(props.page).data.servicesPage;
   const site = useSite();
-  const services = sortServices(useTina(props.services).data.serviceConnection.edges);
+  const { lang, t, href } = useLang();
+  const services = sortServices(useTina(props.services).data.serviceConnection.edges, lang);
   const schedule = (page.schedule ?? []).filter((c) => c?.name);
   const faq = (page.faq ?? []).filter((f) => f?.question);
 
@@ -58,7 +59,7 @@ export function ServicesView(props: {
                 <span className="h-px w-10 bg-sage/40" />
               </div>
               <Heading className="mt-5" field={tinaField(s, "title")}>
-                <Link href={`/services/${s._sys.filename}`} className="hover:text-sage-dark transition-colors">
+                <Link href={href(`/services/${s._sys.filename}`)} className="hover:text-sage-dark transition-colors">
                   {s.title}
                 </Link>
               </Heading>
@@ -93,8 +94,8 @@ export function ServicesView(props: {
                 ) : (
                   <BookButton />
                 )}
-                <ButtonLink href={`/services/${s._sys.filename}`} variant="secondary">
-                  Lees meer
+                <ButtonLink href={href(`/services/${s._sys.filename}`)} variant="secondary">
+                  {t.readMore}
                 </ButtonLink>
               </div>
             </Reveal>
@@ -107,7 +108,7 @@ export function ServicesView(props: {
         <section id="agenda" className="mt-28 md:mt-40 bg-sand scroll-mt-20">
           <Container className="py-20 md:py-24">
             <Reveal className="text-center max-w-2xl mx-auto">
-              <Eyebrow>Agenda</Eyebrow>
+              <Eyebrow>{t.schedule}</Eyebrow>
               {page.scheduleTitle && (
                 <Heading className="mt-5" field={tinaField(page, "scheduleTitle")}>
                   {page.scheduleTitle}
@@ -121,8 +122,8 @@ export function ServicesView(props: {
             </Reveal>
             {schedule.length === 0 && (
               <Reveal className="mt-10 text-center">
-                <ButtonLink href={site.bookingUrl || "/contact"}>
-                  {site.bookingUrl && /hipsy\./.test(site.bookingUrl) ? "Bekijk de agenda op Hipsy" : "Bekijk de agenda"}
+                <ButtonLink href={site.bookingUrl || href("/contact")}>
+                  {site.bookingUrl && /hipsy\./.test(site.bookingUrl) ? t.viewScheduleHipsy : t.viewSchedule}
                 </ButtonLink>
               </Reveal>
             )}
@@ -155,7 +156,7 @@ export function ServicesView(props: {
         <Container className="mt-24 md:mt-32">
           <div className="max-w-3xl mx-auto">
           <Reveal className="text-center">
-            <Eyebrow>Vragen</Eyebrow>
+            <Eyebrow>{t.questions}</Eyebrow>
             {page.faqTitle && (
               <Heading className="mt-5" field={tinaField(page, "faqTitle")}>
                 {page.faqTitle}
@@ -190,8 +191,8 @@ export function ServicesView(props: {
           </div>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <BookButton />
-            <ButtonLink href="/contact" variant="secondary">
-              Stel een vraag
+            <ButtonLink href={href("/contact")} variant="secondary">
+              {t.askQuestion}
             </ButtonLink>
           </div>
         </Reveal>

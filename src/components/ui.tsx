@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { bookingHref, useSite } from "./site-context";
+import { bookingHref, useLang, useSite } from "./site-context";
 
 export function Container({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return <div className={`mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 ${className}`}>{children}</div>;
@@ -112,9 +112,10 @@ export function ButtonLink({
 /** "Book" button: goes to the booking tool when set, otherwise to the contact page. */
 export function BookButton({ variant = "primary", label }: { variant?: "primary" | "secondary" | "light"; label?: string }) {
   const s = useSite();
+  const { lang, t } = useLang();
   return (
-    <ButtonLink href={bookingHref(s)} variant={variant}>
-      {label || s.bookingLabel || "Boek een sessie"}
+    <ButtonLink href={bookingHref(s, lang)} variant={variant}>
+      {label || s.bookingLabel || t.bookSession}
     </ButtonLink>
   );
 }

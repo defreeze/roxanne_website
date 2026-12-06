@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { tinaField } from "tinacms/dist/react";
-import { useSite } from "./site-context";
+import { useLang, useSite } from "./site-context";
 import { Container, Heading, Photo, Reveal } from "./ui";
 
 function InstagramIcon({ className = "w-5 h-5" }: { className?: string }) {
@@ -43,6 +43,7 @@ function fromBehold(json: unknown): Post[] {
  */
 export function InstagramFeed() {
   const s = useSite();
+  const { t } = useLang();
   const handle = s.instagram?.replace(/^@/, "").trim();
   const profile = handle ? `https://www.instagram.com/${handle}/` : "";
   const manual: Post[] = (s.instagramPosts ?? [])
@@ -95,7 +96,7 @@ export function InstagramFeed() {
       <Container>
         <Reveal className="flex flex-col items-center text-center">
           <Heading field={tinaField(s, "instagramTitle")}>
-            {s.instagramTitle || "Follow me on Instagram"}
+            {s.instagramTitle || t.followInstagram}
           </Heading>
           <a
             href={profile}
@@ -129,7 +130,7 @@ export function InstagramFeed() {
                 href={p.url || profile}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Instagram-post ${i + 1} van @${handle}`}
+                aria-label={t.instagramPost(i + 1, handle)}
                 className="group relative shrink-0 snap-start basis-[78%] sm:basis-[calc((100%-1rem)/2)] md:basis-[calc((100%-3rem)/3)] lg:basis-[calc((100%-4.5rem)/4)] overflow-hidden rounded-[1.25rem]"
               >
                 <Photo src={p.image} alt="" className="w-full aspect-square transition-transform duration-700 group-hover:scale-[1.04]" />
@@ -147,7 +148,7 @@ export function InstagramFeed() {
                   key={dir}
                   type="button"
                   onClick={() => step(dir)}
-                  aria-label={dir === 1 ? "Volgende post" : "Vorige post"}
+                  aria-label={dir === 1 ? t.nextPost : t.prevPost}
                   className="grid place-items-center w-11 h-11 rounded-full border border-foreground/20 text-foreground/70 hover:border-foreground/50 hover:text-foreground transition-colors"
                 >
                   <span aria-hidden>{dir === 1 ? "→" : "←"}</span>

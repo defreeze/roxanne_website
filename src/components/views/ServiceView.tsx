@@ -5,6 +5,7 @@ import { tinaField, useTina } from "tinacms/dist/react";
 import { TinaMarkdown } from "tinacms/dist/rich-text";
 import type { ServiceConnectionQuery, ServiceQuery } from "../../../tina/__generated__/types";
 import { sortServices, type TinaProps } from "@/lib/tina";
+import { useLang } from "@/components/site-context";
 import { BookButton, ButtonLink, Container, Eyebrow, Heading, Icon, Ornament, Photo, Reveal } from "@/components/ui";
 
 /** Links in the text: other websites open in a new tab, so visitors keep this site open. */
@@ -21,7 +22,8 @@ function RichLink(props?: { url?: string; children?: React.ReactNode }) {
 /** A page for one session, reached from the "Aanbod" menu. */
 export function ServiceView(props: { service: TinaProps<ServiceQuery>; services: TinaProps<ServiceConnectionQuery> }) {
   const s = useTina(props.service).data.service;
-  const others = sortServices(useTina(props.services).data.serviceConnection.edges).filter((o) => o._sys.filename !== s._sys.filename);
+  const { lang, t, href } = useLang();
+  const others = sortServices(useTina(props.services).data.serviceConnection.edges, lang).filter((o) => o._sys.filename !== s._sys.filename);
   // The session's own button replaces "Boek een sessie", e.g. for coaching, which isn't booked on Hipsy.
   const ctaUrl = s.ctaUrl?.trim();
   const cta =
@@ -40,10 +42,10 @@ export function ServiceView(props: { service: TinaProps<ServiceQuery>; services:
         />
         <Container className="relative pt-10 md:pt-16">
           <Link
-            href="/services"
+            href={href("/services")}
             className="inline-flex items-center gap-2 text-[13px] uppercase tracking-[0.16em] text-muted hover:text-foreground transition-colors"
           >
-            <span aria-hidden>←</span> Alle sessies
+            <span aria-hidden>←</span> {t.allSessions}
           </Link>
         </Container>
         <Container className="relative pt-10 pb-8 grid gap-12 md:gap-16 md:grid-cols-[1fr_1.1fr] md:items-start">
@@ -84,8 +86,8 @@ export function ServiceView(props: { service: TinaProps<ServiceQuery>; services:
             </div>
             <div className="mt-10 flex flex-wrap gap-3">
               {cta ?? <BookButton />}
-              <ButtonLink href="/contact" variant="secondary">
-                Stel een vraag
+              <ButtonLink href={href("/contact")} variant="secondary">
+                {t.askQuestion}
               </ButtonLink>
             </div>
           </Reveal>
@@ -96,13 +98,13 @@ export function ServiceView(props: { service: TinaProps<ServiceQuery>; services:
         <Container className="mt-24 md:mt-32">
           <Reveal className="text-center">
             <Ornament />
-            <Eyebrow className="mt-8">Ook in het aanbod</Eyebrow>
+            <Eyebrow className="mt-8">{t.alsoOffered}</Eyebrow>
           </Reveal>
           <div className={`mt-10 grid gap-6 mx-auto ${others.length >= 3 ? "md:grid-cols-3 max-w-6xl" : "sm:grid-cols-2 max-w-4xl"}`}>
             {others.map((o, i) => (
               <Reveal key={o.id} delay={i * 100}>
                 <Link
-                  href={`/services/${o._sys.filename}`}
+                  href={href(`/services/${o._sys.filename}`)}
                   className="group flex items-center gap-5 rounded-[1.25rem] bg-sand p-4 pr-6 hover:bg-surface transition-colors"
                 >
                   <Photo src={o.image} alt="" className="w-20 h-20 shrink-0 rounded-[0.9rem]" />

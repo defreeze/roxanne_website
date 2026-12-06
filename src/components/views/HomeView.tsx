@@ -4,7 +4,7 @@ import Link from "next/link";
 import { tinaField, useTina } from "tinacms/dist/react";
 import type { HomeQuery, ServiceConnectionQuery } from "../../../tina/__generated__/types";
 import { sortServices, type TinaProps } from "@/lib/tina";
-import { useSite } from "@/components/site-context";
+import { useLang, useSite } from "@/components/site-context";
 import { BookButton, ButtonLink, Container, Eyebrow, Heading, Icon, Ornament, Photo, Reveal } from "@/components/ui";
 import { InstagramFeed } from "@/components/InstagramFeed";
 
@@ -14,7 +14,8 @@ export function HomeView(props: {
 }) {
   const home = useTina(props.home).data.home;
   const site = useSite();
-  const services = sortServices(useTina(props.services).data.serviceConnection.edges).filter((s) => s.featured);
+  const { lang, t, href } = useLang();
+  const services = sortServices(useTina(props.services).data.serviceConnection.edges, lang).filter((s) => s.featured);
   const highlights = (home.highlights ?? []).filter((h) => h?.title);
   const testimonials = (home.testimonials ?? []).filter((t) => t?.quote);
   // Hipsy pages have a reviews section; link straight to it.
@@ -22,7 +23,7 @@ export function HomeView(props: {
     ? /hipsy\./.test(site.bookingUrl)
       ? `${site.bookingUrl.split("#")[0]}#reviews`
       : site.bookingUrl
-    : "/contact";
+    : href("/contact");
 
   return (
     <>
@@ -43,8 +44,8 @@ export function HomeView(props: {
             )}
             <div className="mt-10 flex flex-wrap gap-3">
               <BookButton />
-              <ButtonLink href="/services" variant="secondary">
-                Bekijk het aanbod
+              <ButtonLink href={href("/services")} variant="secondary">
+                {t.viewOfferings}
               </ButtonLink>
             </div>
           </Reveal>
@@ -77,10 +78,10 @@ export function HomeView(props: {
               </div>
             )}
             <Link
-              href="/about"
+              href={href("/about")}
               className="relative mt-7 inline-flex items-center gap-2 text-[13px] uppercase tracking-[0.16em] text-sage-dark border-b border-sage-dark/40 pb-1 hover:border-sage-dark"
             >
-              Meer over mij <span aria-hidden>→</span>
+              {t.moreAboutMe} <span aria-hidden>→</span>
             </Link>
           </Reveal>
         </Container>
@@ -121,7 +122,7 @@ export function HomeView(props: {
             <div className={`mt-14 grid gap-10 sm:grid-cols-2 ${services.length === 4 ? "lg:grid-cols-4 lg:gap-7" : "lg:grid-cols-3"}`}>
               {services.map((s, i) => (
                 <Reveal as="article" key={s.id} delay={i * 120}>
-                  <Link href={`/services/${s._sys.filename}`} className="group block">
+                  <Link href={href(`/services/${s._sys.filename}`)} className="group block">
                     <div className="overflow-hidden arch">
                       <Photo
                         src={s.image}
@@ -151,8 +152,8 @@ export function HomeView(props: {
               ))}
             </div>
             <div className="mt-14 text-center">
-              <ButtonLink href="/services" variant="secondary">
-                Bekijk alle sessies
+              <ButtonLink href={href("/services")} variant="secondary">
+                {t.viewAllSessions}
               </ButtonLink>
             </div>
           </Container>
@@ -203,7 +204,7 @@ export function HomeView(props: {
                     {home.reviewsNote}
                   </span>
                   <span className="text-[12px] uppercase tracking-[0.2em] text-cream/60 group-hover:text-cream transition-colors">
-                    Lees de ervaringen →
+                    {t.readReviews} →
                   </span>
                 </a>
               </Reveal>
@@ -233,8 +234,8 @@ export function HomeView(props: {
             )}
             <div className="mt-10 flex flex-wrap justify-center gap-3">
               <BookButton />
-              <ButtonLink href="/contact" variant="secondary">
-                Stel een vraag
+              <ButtonLink href={href("/contact")} variant="secondary">
+                {t.askQuestion}
               </ButtonLink>
             </div>
           </div>

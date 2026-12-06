@@ -5,7 +5,7 @@ import { TinaMarkdown } from "tinacms/dist/rich-text";
 import type { ContactQuery } from "../../../tina/__generated__/types";
 import type { TinaProps } from "@/lib/tina";
 import { BookButton, Container, Icon, Reveal } from "@/components/ui";
-import { useSite, whatsappHref } from "@/components/site-context";
+import { useLang, useSite, whatsappHref } from "@/components/site-context";
 import { PageIntro } from "./PageIntro";
 
 const ICONS: Record<string, React.ReactNode> = {
@@ -43,13 +43,14 @@ const ICONS: Record<string, React.ReactNode> = {
 export function ContactView(props: { page: TinaProps<ContactQuery> }) {
   const page = useTina(props.page).data.contact;
   const s = useSite();
+  const { t } = useLang();
   const instagram = s.instagram?.replace(/^@/, "");
 
   const methods = [
-    s.email && { key: "email", label: "E-mail", value: s.email, href: `mailto:${s.email}`, field: tinaField(s, "email") },
+    s.email && { key: "email", label: t.email, value: s.email, href: `mailto:${s.email}`, field: tinaField(s, "email") },
     s.phone && {
       key: "phone",
-      label: "Telefoon",
+      label: t.phone,
       value: s.phone,
       href: `tel:${s.phone.replace(/[^\d+]/g, "")}`,
       field: tinaField(s, "phone"),
@@ -57,7 +58,7 @@ export function ContactView(props: { page: TinaProps<ContactQuery> }) {
     s.whatsapp && {
       key: "whatsapp",
       label: "WhatsApp",
-      value: "Stuur een bericht",
+      value: t.sendMessage,
       href: whatsappHref(s.whatsapp),
       field: tinaField(s, "whatsapp"),
     },
@@ -71,12 +72,12 @@ export function ContactView(props: { page: TinaProps<ContactQuery> }) {
     s.bookingUrl &&
       /^https?:/.test(s.bookingUrl) && {
         key: "booking",
-        label: "Online boeken",
-        value: /hipsy\./.test(s.bookingUrl) ? "Via Hipsy" : "Boekingspagina",
+        label: t.bookOnline,
+        value: /hipsy\./.test(s.bookingUrl) ? t.viaHipsy : t.bookingPage,
         href: s.bookingUrl,
         field: tinaField(s, "bookingUrl"),
       },
-    s.location && { key: "location", label: "Plaats", value: s.location, href: "", field: tinaField(s, "location") },
+    s.location && { key: "location", label: t.place, value: s.location, href: "", field: tinaField(s, "location") },
   ].filter(Boolean) as { key: string; label: string; value: string; href: string; field: string }[];
 
   return (
@@ -127,7 +128,7 @@ export function ContactView(props: { page: TinaProps<ContactQuery> }) {
 
         <Reveal delay={100} className="rounded-[1.5rem] bg-sage-dark text-cream p-8 md:p-10 relative overflow-hidden">
           <Icon name="spiral" className="absolute -right-6 -bottom-6 w-40 h-40 text-cream/[0.06]" />
-          <p className="text-[11px] uppercase tracking-[0.24em] text-cream/60">Beschikbaarheid</p>
+          <p className="text-[11px] uppercase tracking-[0.24em] text-cream/60">{t.availability}</p>
           {page.hours && (
             <p className="mt-4 whitespace-pre-line font-serif text-2xl leading-relaxed" data-tina-field={tinaField(page, "hours")}>
               {page.hours}
