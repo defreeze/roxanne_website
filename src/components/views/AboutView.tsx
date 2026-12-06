@@ -95,28 +95,38 @@ export function AboutView(props: { page: TinaProps<AboutQuery> }) {
               </Heading>
             )}
           </Reveal>
-          <div className="mt-12 grid gap-12 md:gap-16 md:grid-cols-2 max-w-5xl mx-auto">
-            {bookGroups.map((g, i) => (
-              <Reveal key={i} delay={i * 100} className="self-start">
-                <h3 className="font-serif text-2xl text-sage-dark" data-tina-field={tinaField(g, "title")}>
-                  {g.title}
-                </h3>
-                <ul className="mt-5 divide-y divide-line border-y border-line">
-                  {(g.books ?? []).filter((b) => b?.title).map((b, j) => (
-                    <li key={j} className="flex gap-4 py-3.5" data-tina-field={tinaField(b!)}>
-                      <svg viewBox="0 0 24 24" className="mt-1 w-4 h-4 shrink-0 text-sage" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z" />
+          <Reveal className="mt-12 max-w-3xl mx-auto divide-y divide-line border-y border-line">
+            {bookGroups.map((g, i) => {
+              const books = (g.books ?? []).filter((b) => b?.title);
+              return (
+                <details key={i} className="group py-6">
+                  <summary className="flex cursor-pointer items-center justify-between gap-6 font-serif text-2xl">
+                    <span data-tina-field={tinaField(g, "title")}>
+                      {g.title} <span className="ml-1 font-sans text-base text-muted">({books.length})</span>
+                    </span>
+                    <span className="shrink-0 grid place-items-center w-8 h-8 rounded-full border border-line text-sage-dark transition-transform group-open:rotate-45">
+                      <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+                        <path d="M12 5v14M5 12h14" />
                       </svg>
-                      <span>
-                        <span className="block">{b!.title}</span>
-                        {b!.author && <span className="block text-sm text-muted">{b!.author}</span>}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            ))}
-          </div>
+                    </span>
+                  </summary>
+                  <ul className="mt-5 grid gap-x-10 sm:grid-cols-2">
+                    {books.map((b, j) => (
+                      <li key={j} className="flex gap-4 py-3 border-t border-line/70" data-tina-field={tinaField(b!)}>
+                        <svg viewBox="0 0 24 24" className="mt-1 w-4 h-4 shrink-0 text-sage" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z" />
+                        </svg>
+                        <span>
+                          <span className="block">{b!.title}</span>
+                          {b!.author && <span className="block text-sm text-muted">{b!.author}</span>}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              );
+            })}
+          </Reveal>
         </Container>
       )}
 
