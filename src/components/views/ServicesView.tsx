@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { tinaField, useTina } from "tinacms/dist/react";
 import { TinaMarkdown } from "tinacms/dist/rich-text";
 import type { ServiceConnectionQuery, ServicesPageQuery } from "../../../tina/__generated__/types";
@@ -57,7 +58,9 @@ export function ServicesView(props: {
                 <span className="h-px w-10 bg-sage/40" />
               </div>
               <Heading className="mt-5" field={tinaField(s, "title")}>
-                {s.title}
+                <Link href={`/services/${s._sys.filename}`} className="hover:text-sage-dark transition-colors">
+                  {s.title}
+                </Link>
               </Heading>
               {(s.price || s.duration) && (
                 <div className="mt-5 flex flex-wrap gap-2">
@@ -73,11 +76,18 @@ export function ServicesView(props: {
                   )}
                 </div>
               )}
-              <div className="rich-text mt-6 text-foreground/85" data-tina-field={tinaField(s, "body")}>
-                <TinaMarkdown content={s.body} />
-              </div>
+              {/* Only the short summary here; the full text is on the session's own page. */}
+              {s.summary && (
+                <p className="mt-6 text-lg leading-relaxed text-foreground/85 text-pretty" data-tina-field={tinaField(s, "summary")}>
+                  {s.summary}
+                </p>
+              )}
               <div className="mt-8 flex flex-wrap gap-3">
-                <BookButton />
+                {s.ctaUrl?.trim() && s.ctaLabel ? (
+                  <ButtonLink href={s.ctaUrl.trim()}>{s.ctaLabel}</ButtonLink>
+                ) : (
+                  <BookButton />
+                )}
                 <ButtonLink href={`/services/${s._sys.filename}`} variant="secondary">
                   Lees meer
                 </ButtonLink>
