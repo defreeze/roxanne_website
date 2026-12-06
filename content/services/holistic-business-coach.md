@@ -1,7 +1,7 @@
 ---
 title: Holistic Business Coach
 icon: sun
-summary: Voel jij dat er meer in je zit? Dat jouw pad er anders uit mag zien?
+summary: Een leven en business vanuit jouw essentie.
 price: ''
 duration: Op afspraak
 image: /uploads/business-coach.jpg
@@ -11,8 +11,6 @@ ctaLabel: Zie gratis webinar
 ctaUrl: >-
   https://holisticandfree.com/?ref=16BD6C19D00D25B8&utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=fbclid
 ---
-
-## Een leven en business vanuit jouw essentie
 
 Voel jij dat er meer in je zit? Dat jouw pad er anders uit mag zien?
 
