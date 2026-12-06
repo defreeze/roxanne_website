@@ -1,7 +1,7 @@
 ---
-title: Soul Body Fusion
+title: Soul Body Fusion®
 icon: heart
-summary: Lichaam en ziel weer met elkaar verbinden, zodat je je heel en thuis in jezelf voelt.
+summary: Meer in verbinding met jouw ziel en jouw hoogste potentieel.
 price: ''
 duration: ''
 image: /uploads/heelheid.jpg
@@ -9,6 +9,16 @@ order: 3
 featured: true
 ---
 
-In een Soul Body Fusion sessie werken we aan de verbinding tussen je lichaam en je ziel. Ik begeleid je liefdevol en intuïtief, in jouw tempo, zodat er ruimte ontstaat om los te laten en je weer heel te voelen.
+Kun je je voorstellen hoe het voelt wanneer je lichaam steeds meer in harmonie komt met je bewustzijn, met het oneindige potentieel van jouw wezen en met de Liefde die we in essentie zijn?
 
-Neem contact op voor meer informatie of om een sessie te plannen.
+Soul Body Fusion® is een bijzondere, liefdevolle methode die je helpt om de verbinding tussen lichaam en ziel te verdiepen. Het is een energetisch proces dat op een rustige en zachte manier doorwerkt en je uitnodigt om steeds meer te leven vanuit wie je werkelijk bent.
+
+In de loop van ons leven kunnen ervaringen zoals verdriet, pijn, teleurstellingen en ingrijpende gebeurtenissen ervoor zorgen dat we de verbinding met onszelf en onze diepere essentie soms minder goed voelen. We raken als het ware wat verder verwijderd van onze natuurlijke levenskracht en het potentieel dat in ons aanwezig is.
+
+Soul Body Fusion® nodigt je uit om je bewustzijn steeds meer in je lichaam te laten integreren en je opnieuw af te stemmen op jouw eigen levenskracht. Het helpt je om de verbinding met jezelf te verdiepen en ruimte te geven aan het licht, de liefde en de bezieling die in jou aanwezig zijn.
+
+Zo mag er steeds meer ruimte ontstaan om volledig in je lichaam aanwezig te zijn, dichter bij jezelf te komen en vanuit jouw eigen essentie te leven.
+
+Om meer bezieling te ervaren in je lichaam én in je dagelijks leven. Om steeds meer van binnenuit te stralen. Niet alleen voor jezelf, maar ook in verbinding met de mensen om je heen, alle levende wezens en de aarde.
+
+Meer weten over de methode? Kijk op de officiële website van [Soul Body Fusion®](https://www.soulbodyfusion.nl/).

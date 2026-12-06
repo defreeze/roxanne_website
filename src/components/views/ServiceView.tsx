@@ -7,6 +7,17 @@ import type { ServiceConnectionQuery, ServiceQuery } from "../../../tina/__gener
 import { sortServices, type TinaProps } from "@/lib/tina";
 import { BookButton, ButtonLink, Container, Eyebrow, Heading, Icon, Ornament, Photo, Reveal } from "@/components/ui";
 
+/** Links in the text: other websites open in a new tab, so visitors keep this site open. */
+function RichLink(props?: { url?: string; children?: React.ReactNode }) {
+  const url = props?.url ?? "";
+  const external = /^https?:\/\//.test(url);
+  return (
+    <a href={url} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>
+      {props?.children}
+    </a>
+  );
+}
+
 /** A page for one session, reached from the "Aanbod" menu. */
 export function ServiceView(props: { service: TinaProps<ServiceQuery>; services: TinaProps<ServiceConnectionQuery> }) {
   const s = useTina(props.service).data.service;
@@ -59,7 +70,7 @@ export function ServiceView(props: { service: TinaProps<ServiceQuery>; services:
               </div>
             )}
             <div className="rich-text mt-8 text-foreground/85" data-tina-field={tinaField(s, "body")}>
-              <TinaMarkdown content={s.body} />
+              <TinaMarkdown content={s.body} components={{ a: RichLink }} />
             </div>
             <div className="mt-10 flex flex-wrap gap-3">
               <BookButton />
