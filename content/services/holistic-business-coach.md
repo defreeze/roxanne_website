@@ -2,6 +2,10 @@
 title: Holistic Business Coach
 icon: sun
 summary: Een leven en business vanuit jouw essentie.
+overview: |-
+  Voel jij dat er meer in je zit? Dat jouw pad er anders uit mag zien? Als holistic business coach begeleid ik gelijkgestemden bij het opbouwen van een soul-aligned online business, vanuit hun eigen kracht en essentie.
+
+  Samen maken we jouw missie zichtbaar, ontdekken we jouw persoonlijke branding en vertalen we jouw visie naar je eigen online onderneming. Met trainingen, tools en een wereldwijde community van gelijkgestemden die elkaar inspireren en ondersteunen.
 price: ''
 duration: Op afspraak
 image: /uploads/business-coach.jpg

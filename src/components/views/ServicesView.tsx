@@ -76,11 +76,16 @@ export function ServicesView(props: {
                   )}
                 </div>
               )}
-              {/* Only the short summary here; the full text is on the session's own page. */}
-              {s.summary && (
-                <p className="mt-6 text-lg leading-relaxed text-foreground/85 text-pretty" data-tina-field={tinaField(s, "summary")}>
-                  {s.summary}
-                </p>
+              {/* A short overview here; the full text is on the session's own page. */}
+              {(s.overview || s.summary) && (
+                <div
+                  className="mt-6 space-y-4 text-lg leading-relaxed text-foreground/85 text-pretty"
+                  data-tina-field={tinaField(s, s.overview ? "overview" : "summary")}
+                >
+                  {(s.overview || s.summary)!.split(/\n\s*\n/).map((p, j) => (
+                    <p key={j}>{p.trim()}</p>
+                  ))}
+                </div>
               )}
               <div className="mt-8 flex flex-wrap gap-3">
                 {s.ctaUrl?.trim() && s.ctaLabel ? (

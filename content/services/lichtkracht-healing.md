@@ -2,6 +2,10 @@
 title: Lichtkracht Healing
 icon: sparkle
 summary: Verbinden met jouw innerlijke lichtkracht, zonder aanraking.
+overview: |-
+  Tijdens een Lichtkracht Healing nodig ik je uit om opnieuw te verbinden met jouw innerlijke lichtkracht. Je te herinneren aan wie je in essentie bent. Ik werk voornamelijk in het energetische veld, zonder fysieke aanraking.
+
+  Er ontstaat ruimte om los te laten wat niet langer dient, je energie vrijer te laten stromen en nieuwe inzichten te ontvangen. Je hoeft niets te bereiken of te forceren. Een Lichtkracht Healing is ook op afstand en voor dieren mogelijk.
 price: € 80,80
 duration: ca. 2 uur
 image: /uploads/lotus-kaars-goud.jpg

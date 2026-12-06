@@ -2,6 +2,10 @@
 title: Energetische Massage
 icon: spiral
 summary: Voelen, openen en loslaten met energiewerk en massage.
+overview: |-
+  Verlang jij naar een diepere verbinding met jezelf? Wil je meer voelen, openen en loslaten? In de energetische massage neem ik je mee op reis. Ik laat mij leiden door mijn intuïtie, zodat je precies ontvangt wat jouw systeem op dat moment nodig heeft.
+
+  Energiewerk, massage en kundalini-activatie komen samen, begeleid door klank, zang en adem. In een warme en veilige bedding, met kaarslicht, muziek en een warme handdoek, mag je volledig wegzakken in diepe ontspanning.
 price: € 80,80
 duration: ca. 2 uur
 image: /uploads/heelheid.jpg

@@ -2,6 +2,10 @@
 title: Soul Body Fusion®
 icon: heart
 summary: Meer in verbinding met jouw ziel en jouw hoogste potentieel.
+overview: |-
+  Soul Body Fusion® is een bijzondere, liefdevolle methode die je helpt om de verbinding tussen lichaam en ziel te verdiepen. Een energetisch proces dat op een rustige en zachte manier doorwerkt.
+
+  Het nodigt je uit om je bewustzijn steeds meer in je lichaam te laten integreren en je opnieuw af te stemmen op jouw eigen levenskracht. Zo mag er ruimte ontstaan om dichter bij jezelf te komen en vanuit jouw eigen essentie te leven.
 price: € 80,80
 duration: ca. 2 uur
 image: /uploads/soul-body-fusion.jpg

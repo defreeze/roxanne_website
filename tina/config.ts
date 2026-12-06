@@ -243,6 +243,13 @@ export default defineConfig({
             description: "Een of twee zinnen, voor de homepagina.",
             ui: { component: "textarea" },
           },
+          {
+            type: "string",
+            name: "overview",
+            label: "Samenvatting voor de aanbodpagina",
+            description: "Een of twee korte alinea's. Een lege regel begint een nieuwe alinea.",
+            ui: { component: "textarea" },
+          },
           { type: "string", name: "price", label: "Prijs", description: "bijv. € 80,80 (leeg laten mag)" },
           { type: "string", name: "duration", label: "Duur", description: "bijv. ca. 2 uur" },
           { type: "image", name: "image", label: "Foto" },
