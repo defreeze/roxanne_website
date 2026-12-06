@@ -164,9 +164,8 @@ export function HomeView(props: {
         <section className="mt-24 md:mt-36 bg-sage-dark text-cream">
           <Container className="py-20 md:py-28">
             <Reveal className="text-center">
-              <Icon name="spiral" className="w-9 h-9 mx-auto text-clay-soft" />
               {home.testimonialsTitle && (
-                <h2 className="mt-5 font-serif font-light text-4xl md:text-5xl" data-tina-field={tinaField(home, "testimonialsTitle")}>
+                <h2 className="font-serif font-light text-4xl md:text-5xl" data-tina-field={tinaField(home, "testimonialsTitle")}>
                   {home.testimonialsTitle}
                 </h2>
               )}
