@@ -76,8 +76,11 @@ export function ServicesView(props: {
               <div className="rich-text mt-6 text-foreground/85" data-tina-field={tinaField(s, "body")}>
                 <TinaMarkdown content={s.body} />
               </div>
-              <div className="mt-8">
+              <div className="mt-8 flex flex-wrap gap-3">
                 <BookButton />
+                <ButtonLink href={`/services/${s._sys.filename}`} variant="secondary">
+                  Lees meer
+                </ButtonLink>
               </div>
             </Reveal>
           </article>

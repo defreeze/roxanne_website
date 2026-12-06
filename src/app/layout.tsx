@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Jost } from "next/font/google";
 import { SiteShell } from "@/components/SiteShell";
-import { getSettings } from "@/lib/tina";
+import { getServices, getSettings, sortServices } from "@/lib/tina";
 import "./globals.css";
 
 const jost = Jost({
@@ -28,7 +28,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const settings = await getSettings();
+  const [settings, services] = await Promise.all([getSettings(), getServices()]);
+  const menuServices = sortServices(services.data.serviceConnection.edges).map((s) => ({
+    slug: s._sys.filename,
+    title: s.title,
+  }));
 
   return (
     <html lang="nl" suppressHydrationWarning>
@@ -37,7 +41,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body className={`${jost.variable} ${cormorant.variable}`}>
-        <SiteShell settings={settings}>{children}</SiteShell>
+        <SiteShell settings={settings} services={menuServices}>
+          {children}
+        </SiteShell>
       </body>
     </html>
   );

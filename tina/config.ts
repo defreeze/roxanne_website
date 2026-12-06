@@ -103,7 +103,14 @@ export default defineConfig({
           eyebrow("heroEyebrow"),
           { type: "string", name: "heroTitle", label: "Hoofdkop", required: true },
           { type: "string", name: "heroText", label: "Tekst onder de hoofdkop", ui: { component: "textarea" } },
-          { type: "image", name: "heroImage", label: "Hoofdfoto", description: "Een staande (portret) foto werkt het mooist." },
+          { type: "image", name: "heroImage", label: "Hoofdfoto", description: "Wordt vierkant getoond." },
+          {
+            type: "string",
+            name: "heroIntro",
+            label: "Korte intro onder de hoofdfoto",
+            description: "Een paar zinnen over wie je bent.",
+            ui: { component: "textarea" },
+          },
           {
             type: "object",
             name: "highlights",
@@ -205,7 +212,7 @@ export default defineConfig({
         label: "Sessies",
         path: "content/services",
         format: "md",
-        ui: { router: () => "/services" },
+        ui: { router: ({ document }) => `/services/${document._sys.filename}` },
         fields: [
           { type: "string", name: "title", label: "Naam", isTitle: true, required: true },
           { type: "string", name: "icon", label: "Icoon", options: ICONS },

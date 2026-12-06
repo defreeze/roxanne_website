@@ -47,19 +47,29 @@ export function HomeView(props: {
               </ButtonLink>
             </div>
           </Reveal>
-          <Reveal delay={150} className="relative mx-auto w-full max-w-[26rem]">
+          <Reveal delay={150} className="relative mx-auto w-full max-w-[18rem] text-center">
             <div
               aria-hidden
-              className="absolute -inset-24 rounded-full bg-[radial-gradient(circle,#ecd3c4_0%,transparent_65%)] opacity-80"
+              className="absolute -inset-20 rounded-full bg-[radial-gradient(circle,#ecd3c4_0%,transparent_65%)] opacity-80"
             />
-            <div aria-hidden className="absolute -inset-3 arch border border-clay-soft/50" />
-            <Photo
-              src={home.heroImage}
-              alt=""
-              eager
-              className="relative w-full aspect-[4/5] arch"
-              field={tinaField(home, "heroImage")}
-            />
+            <div className="relative">
+              <div aria-hidden className="absolute -inset-2.5 rounded-[1.5rem] border border-clay-soft/50" />
+              <Photo
+                src={home.heroImage}
+                alt=""
+                eager
+                className="relative w-full aspect-square rounded-[1.25rem]"
+                field={tinaField(home, "heroImage")}
+              />
+            </div>
+            {home.heroIntro && (
+              <p
+                className="relative mt-8 font-serif italic text-xl leading-snug text-foreground/85 text-pretty"
+                data-tina-field={tinaField(home, "heroIntro")}
+              >
+                {home.heroIntro}
+              </p>
+            )}
           </Reveal>
         </Container>
       </section>
@@ -126,10 +136,10 @@ export function HomeView(props: {
                 </p>
               )}
             </Reveal>
-            <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+            <div className={`mt-14 grid gap-10 sm:grid-cols-2 ${services.length === 4 ? "lg:grid-cols-4 lg:gap-7" : "lg:grid-cols-3"}`}>
               {services.map((s, i) => (
                 <Reveal as="article" key={s.id} delay={i * 120}>
-                  <Link href={`/services#${s._sys.filename}`} className="group block">
+                  <Link href={`/services/${s._sys.filename}`} className="group block">
                     <div className="overflow-hidden arch">
                       <Photo
                         src={s.image}

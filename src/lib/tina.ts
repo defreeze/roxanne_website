@@ -27,6 +27,10 @@ export async function getServices() {
   return pick(await client.queries.serviceConnection({ first: 100 }));
 }
 
+export async function getService(slug: string) {
+  return pick(await client.queries.service({ relativePath: `${slug}.md` }));
+}
+
 export async function getAbout() {
   return pick(await client.queries.about({ relativePath: "about.md" }));
 }

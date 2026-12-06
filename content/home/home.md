@@ -5,6 +5,9 @@ heroText: >-
   Intuïtieve energetische massages en healings die je helpen loslaten,
   ontspannen en opnieuw verbinden met je innerlijke licht.
 heroImage: /uploads/roxanne-portret.jpg
+heroIntro: >-
+  Ik ben Roxanne Mireya, holistisch therapeut in Groningen. Mireya betekent
+  "stralend licht", en dat licht deel ik graag met jou.
 highlights:
   - icon: wave
     title: Loslaten
